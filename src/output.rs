@@ -915,12 +915,13 @@ mod tests {
     }
 
     #[test]
-    fn default_values_and_clamping() {
+    fn default_values() {
         let d = DualSenseOutput::default();
         // Trigger FFB should be off
-        assert_eq!(d.right_trigger_ffb.mode, 0);
-        assert_eq!(d.left_trigger_ffb.mode, 0);
-        // Motor power should be zeroed and within 0..=7
+        // OFF state is 0x05
+        assert_eq!(d.right_trigger_ffb.mode, 0x05);
+        assert_eq!(d.left_trigger_ffb.mode, 0x05);
+        // Motor power should be zeroed
         assert_eq!(d.get_trigger_motor_power_reduction(), 0);
         assert_eq!(d.get_rumble_motor_power_reduction(), 0);
         // Flags equal defaults
