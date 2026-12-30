@@ -278,7 +278,7 @@ impl DualSenseInput {
         self.host_timestamp
     }
 
-    /// Returns the host timestamp
+    /// Returns the device timestamp
     pub fn get_device_timestamp(&self) -> u32 {
         self.device_timestamp
     }
