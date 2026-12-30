@@ -135,7 +135,7 @@ pub struct DualSenseInput {
     power: u8,             // 52 PowerPercent4 PowerState4
     misc_flags_1: u8,      // 53
     misc_flags_2: u8,      // 54
-    aes_cmac: u8,          // 55
+    aes_cmac: [u8; 8],     // 55 - 62
 }
 
 impl DualSenseInput {
@@ -394,5 +394,16 @@ impl TouchData {
     /// y coordinate of touching finger
     pub fn y(&self) -> u16 {
         ((self.y_high as u16) << 4) | ((self.y_low_x_high as u16 & 0xF0) >> 4)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::mem::size_of;
+
+    #[test]
+    fn size_is_63_bytes() {
+        assert_eq!(size_of::<DualSenseInput>(), 63);
     }
 }
