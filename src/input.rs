@@ -272,6 +272,16 @@ impl DualSenseInput {
         diff.buttons_misc = self.buttons_misc & !other.buttons_misc;
         diff
     }
+
+    /// Returns the host timestamp
+    pub fn get_host_timestamp(&self) -> u32 {
+        self.host_timestamp
+    }
+
+    /// Returns the host timestamp
+    pub fn get_device_timestamp(&self) -> u32 {
+        self.device_timestamp
+    }
 }
 
 /// 8 Directions of the DPad or no direction at all
