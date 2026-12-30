@@ -122,19 +122,18 @@ pub struct DualSenseInput {
     sensor_timestamp: u32, // 27-30
     temperature: u8,       // 31
     // --- Touchpad Data ---
-    /// Touch data for one finger
     pub touch_1: TouchData, // 32-35
-    /// Touch data for a second finger
-    pub touch_2: TouchData, // 36-40
-    trigger_right: u8,     // 41 TriggerRightStop4 TriggerRightStatus4
-    trigger_left: u8,      // 42 TriggerLeftStop4 TriggerLeftStatus4
-    host_timestamp: u32,   // 43-46
-    trigger_effects: u8,   // 47 TriggerRightEffect4 TriggerLeftEffect4
-    device_timestamp: u32, // 48-51
-    power: u8,             // 52 PowerPercent4 PowerState4
-    misc_flags_1: u8,      // 53
-    misc_flags_2: u8,      // 54
-    aes_cmac: u8,          // 55
+    pub touch_2: TouchData, // 36-39
+    touch_timestamp: u8,    // 40
+    trigger_right: u8,      // 41 TriggerRightStop4 TriggerRightStatus4
+    trigger_left: u8,       // 42 TriggerLeftStop4 TriggerLeftStatus4
+    host_timestamp: u32,    // 43-46
+    trigger_effects: u8,    // 47 TriggerRightEffect4 TriggerLeftEffect4
+    device_timestamp: u32,  // 48-51
+    power: u8,              // 52 PowerPercent4 PowerState4
+    misc_flags_1: u8,       // 53
+    misc_flags_2: u8,       // 54
+    aes_cmac: u8,           // 55
 }
 
 impl DualSenseInput {
